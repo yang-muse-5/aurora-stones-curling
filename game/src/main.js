@@ -602,6 +602,8 @@ window.addEventListener("keyup", (event) => {
 });
 
 refreshButtons();
-const scene = new URLSearchParams(window.location.search).get("scene");
+const scene =
+  new URLSearchParams(window.location.search).get("scene") ||
+  new URLSearchParams(window.location.hash.replace(/^#/, "")).get("scene");
 if (scene) setupScene(scene);
 requestAnimationFrame(frame);
