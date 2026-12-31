@@ -3,9 +3,9 @@
 // resulting position, and plays the best — with human-sized errors scaled
 // by difficulty, so a Pro skip is beatable but rarely gifts an end.
 
-import { SHEET } from "./config.js?v=2";
-import { simulateShot } from "./physics.js?v=2";
-import { evaluatePosition, houseRanking, shotStone } from "./scoring.js?v=2";
+import { SHEET } from "./config.js?v=3";
+import { simulateShot } from "./physics.js?v=3";
+import { evaluatePosition, houseRanking, shotStone } from "./scoring.js?v=3";
 
 function aimAt(x, y) {
   return Math.atan2(y - SHEET.centreY, x - SHEET.hackX);

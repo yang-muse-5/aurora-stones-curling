@@ -12,7 +12,7 @@ import {
   SHOT,
   TEAMS,
   weightLabel,
-} from "./config.js?v=2";
+} from "./config.js?v=3";
 import {
   anyMoving,
   applyOutOfPlay,
@@ -21,11 +21,11 @@ import {
   releaseStone,
   speedOf,
   stepWorld,
-} from "./physics.js?v=2";
-import { scoreEnd, shotStone } from "./scoring.js?v=2";
-import { chooseAiShot } from "./ai.js?v=2";
-import { RinkAudio } from "./audio.js?v=2";
-import { render } from "./render.js?v=2";
+} from "./physics.js?v=3";
+import { scoreEnd, shotStone } from "./scoring.js?v=3";
+import { chooseAiShot } from "./ai.js?v=3";
+import { RinkAudio } from "./audio.js?v=3";
+import { render } from "./render.js?v=3";
 
 const canvas = document.getElementById("rink");
 const ctx = canvas.getContext("2d");
@@ -305,8 +305,8 @@ function setupScene(name) {
   setupExhibition();
   if (name === "aim") return;
   if (name === "cover" || name === "hit") {
-    const stone = makeStone(0, name === "cover" ? 648 : 948, name === "cover" ? 350 : 352);
-    stone.vx = name === "cover" ? 352 : 505;
+    const stone = makeStone(0, name === "cover" ? 560 : 948, name === "cover" ? 350 : 352);
+    stone.vx = name === "cover" ? 205 : 505;
     stone.vy = name === "cover" ? -14 : -4;
     stone.turn = 1;
     stone.spin = 1.6;
