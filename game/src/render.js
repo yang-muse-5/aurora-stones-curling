@@ -177,7 +177,7 @@ function drawSheet(ctx) {
   ctx.fillStyle = "rgba(160,40,40,0.9)";
   ctx.font = "700 13px 'Trebuchet MS', system-ui, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("HOG LINE", SHEET.hogX, top + 20);
+  ctx.fillText("HOG LINE", SHEET.hogX, bottom - 12);
 
   ctx.strokeStyle = "rgba(36,86,166,0.55)";
   ctx.lineWidth = 2.5;
@@ -278,7 +278,7 @@ function drawBrushTrail(ctx, trail, time) {
   ctx.lineCap = "round";
   for (let i = 1; i < trail.length; i++) {
     const age = i / trail.length;
-    ctx.strokeStyle = `rgba(255,255,255,${0.10 + age * 0.5})`;
+    ctx.strokeStyle = `rgba(14,116,164,${0.12 + age * 0.45})`;
     ctx.lineWidth = 7 + age * 15;
     ctx.beginPath();
     ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
@@ -479,7 +479,12 @@ function drawHud(ctx, state, time) {
 
   drawScoreboard(ctx, state);
 
-  if (state.banner && time < state.banner.until) {
+  const overlayUp =
+    state.phase === "menu" ||
+    state.phase === "endSummary" ||
+    state.phase === "gameOver" ||
+    state.paused;
+  if (state.banner && time < state.banner.until && !overlayUp) {
     ctx.save();
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -542,7 +547,8 @@ function drawWeightMeter(ctx, state) {
   ctx.lineTo(mx + 8, y - 20);
   ctx.closePath();
   ctx.fill();
-  ctx.fillRect(mx - 2, y - 4, 4, h + 8);
+  ctx.fillRect(mx - 2, y - 5, 4, 5);
+  ctx.fillRect(mx - 2, y + h, 4, 5);
 
   ctx.textAlign = "left";
   ctx.font = "900 19px 'Trebuchet MS', system-ui, sans-serif";
@@ -649,6 +655,13 @@ export function render(ctx, state, time) {
 
   if (state.phase === "aiming" || state.phase === "charging") {
     drawAimPreview(ctx, state);
+    // The stone waiting in the hack, handle turned to the chosen curl.
+    drawStone(ctx, {
+      x: SHEET.hackX,
+      y: SHEET.centreY,
+      team: state.currentTeam,
+      angle: state.turn * 0.65,
+    });
   }
   for (const stone of state.stones) {
     if (stone.removed) continue;
