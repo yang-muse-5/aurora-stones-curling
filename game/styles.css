@@ -1,0 +1,41 @@
+/* Aurora Stones fills the window with the rink, letterboxed on a night sky. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #071426;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+}
+
+#stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+#rink {
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+  touch-action: none;
+  outline: none;
+}
+
+#rink:focus-visible {
+  box-shadow: 0 0 0 3px #7dd3fc, 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+
+#fallback {
+  display: none;
+  color: #d7ecff;
+}
