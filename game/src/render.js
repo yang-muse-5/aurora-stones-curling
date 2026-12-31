@@ -11,8 +11,8 @@ import {
   VIEW,
   WEIGHT_BANDS,
   weightLabel,
-} from "./config.js";
-import { houseRanking } from "./scoring.js";
+} from "./config.js?v=2";
+import { houseRanking } from "./scoring.js?v=2";
 
 // Deterministic ice pebble so the sheet looks the same every frame.
 const PEBBLES = [];

@@ -2,7 +2,7 @@
 // sweeping that stretches the slide and straightens the line, and
 // elastic stone-on-stone collisions.
 
-import { PHYSICS, SHEET, STONE_R } from "./config.js";
+import { PHYSICS, SHEET, STONE_R } from "./config.js?v=2";
 
 let nextStoneId = 1;
 

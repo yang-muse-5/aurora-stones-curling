@@ -12,7 +12,7 @@ import {
   SHOT,
   TEAMS,
   weightLabel,
-} from "./config.js";
+} from "./config.js?v=2";
 import {
   anyMoving,
   applyOutOfPlay,
@@ -21,11 +21,11 @@ import {
   releaseStone,
   speedOf,
   stepWorld,
-} from "./physics.js";
-import { scoreEnd, shotStone } from "./scoring.js";
-import { chooseAiShot } from "./ai.js";
-import { RinkAudio } from "./audio.js";
-import { render } from "./render.js";
+} from "./physics.js?v=2";
+import { scoreEnd, shotStone } from "./scoring.js?v=2";
+import { chooseAiShot } from "./ai.js?v=2";
+import { RinkAudio } from "./audio.js?v=2";
+import { render } from "./render.js?v=2";
 
 const canvas = document.getElementById("rink");
 const ctx = canvas.getContext("2d");

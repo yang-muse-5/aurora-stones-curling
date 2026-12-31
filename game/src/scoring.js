@@ -2,7 +2,7 @@
 // the closest stone scores — one point per stone nearer than the best
 // opposing stone.
 
-import { SHEET, STONE_R } from "./config.js";
+import { SHEET, STONE_R } from "./config.js?v=2";
 
 export function distanceToButton(stone) {
   return Math.hypot(stone.x - SHEET.houseX, stone.y - SHEET.houseY);
